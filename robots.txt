@@ -11,6 +11,13 @@ Allow: /
 # Main public pages
 Allow: /index.html
 Allow: /services
+Allow: /service/performance-marketing-agency
+Allow: /service/web-development-company-in-jaipur
+Allow: /service/ecommerce-marketing-services
+Allow: /service/social-media-management
+Allow: /service/cro-analytics
+Allow: /service/ui-ux-architecture
+Allow: /service/pitch-consulting
 Allow: /portfolio/
 Allow: /Portfolio/
 Allow: /blog/
@@ -33,6 +40,14 @@ Allow: /seo/
 Allow: /seo-*
 Allow: /services-details
 Allow: /best-seo-company-in-jaipur
+Allow: /seo-company-in-jaipur
+Allow: /seo-services-in-indore
+Allow: /seo-services-in-lucknow
+Allow: /seo-company-in-surat
+Allow: /seo-services-in-chandigarh
+Allow: /seo-company-in-nagpur
+Allow: /seo-services-in-bhopal
+Allow: /seo-company-in-jodhpur
 
 # PPC / Marketing landing pages
 Allow: /ppc-company-in-jaipur

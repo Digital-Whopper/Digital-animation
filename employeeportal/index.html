@@ -273,6 +273,12 @@
       box-shadow: 0 0 0 3px rgba(0, 68, 255, 0.12);
     }
 
+    .portal-input:disabled {
+      background: #e2e8f0;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
     .portal-submit-btn {
       width: 100%;
       padding: 13px;
@@ -292,6 +298,51 @@
     .portal-submit-btn:hover {
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(0, 68, 255, 0.4);
+    }
+
+    /* Full Screen Loader Overlay */
+    .fullscreen-loader-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 99999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: #ffffff;
+      font-family: 'Sora', sans-serif;
+    }
+
+    .loader-spinner {
+      width: 54px;
+      height: 54px;
+      border: 4px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #00c4ff;
+      border-right-color: #0044ff;
+      border-radius: 50%;
+      animation: spinLoader 0.8s linear infinite;
+    }
+
+    @keyframes spinLoader {
+      to { transform: rotate(360deg); }
+    }
+
+    .loader-text {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .loader-subtext {
+      font-size: 12px;
+      color: #94a3b8;
+      font-family: 'Inter', sans-serif;
     }
 
     @media(max-width: 1024px) {
@@ -319,58 +370,14 @@
     }
   </style>
 </head>
-<style>
-  /* Full Screen Loader Overlay */
-.fullscreen-loader-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  z-index: 99999;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  color: #ffffff;
-  font-family: 'Sora', sans-serif;
-}
 
-.loader-spinner {
-  width: 54px;
-  height: 54px;
-  border: 4px solid rgba(255, 255, 255, 0.2);
-  border-top-color: #00c4ff;
-  border-right-color: #0044ff;
-  border-radius: 50%;
-  animation: spinLoader 0.8s linear infinite;
-}
-
-@keyframes spinLoader {
-  to { transform: rotate(360deg); }
-}
-
-.loader-text {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-
-.loader-subtext {
-  font-size: 12px;
-  color: #94a3b8;
-  font-family: 'Inter', sans-serif;
-}
-</style>
 <body>
-<div id="fullScreenLoader" class="fullscreen-loader-overlay">
-  <div class="loader-spinner"></div>
-  <div class="loader-text">Uploading & Saving Details...</div>
-  <div class="loader-subtext">Google Sheet & Drive syncing in progress, kripya wait karein</div>
-</div>
+  <div id="fullScreenLoader" class="fullscreen-loader-overlay">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Uploading & Saving Details...</div>
+    <div class="loader-subtext">Google Sheet & Drive syncing in progress, kripya wait karein</div>
+  </div>
+
   <header id="mainHeader">
     <nav>
       <a href="/" class="logo logo-eater-container" id="logoEaterBtn">
@@ -438,15 +445,15 @@
               </div>
 
               <div class="form-row-2">
-  <div>
-    <label class="portal-label">Aadhaar Number (12 Digits) *</label>
-    <input type="text" id="empAadhaar" class="portal-input" placeholder="12 digit Aadhaar number" maxlength="12" pattern="\d{12}" required>
-  </div>
-  <div>
-    <label class="portal-label">PAN Number (10 Characters) *</label>
-    <input type="text" id="empPan" class="portal-input" placeholder="ABCDE1234F" maxlength="10" style="text-transform: uppercase;" required>
-  </div>
-</div>
+                <div>
+                  <label class="portal-label">Aadhaar Number (12 Digits) *</label>
+                  <input type="text" id="empAadhaar" class="portal-input" placeholder="12 digit Aadhaar number" maxlength="12" pattern="\d{12}" required>
+                </div>
+                <div>
+                  <label class="portal-label">PAN Number (10 Characters) *</label>
+                  <input type="text" id="empPan" class="portal-input" placeholder="ABCDE1234F" maxlength="10" style="text-transform: uppercase;" required>
+                </div>
+              </div>
 
               <div class="form-row-2">
                 <div>
@@ -463,67 +470,96 @@
                 <label class="portal-label">Upload Resume / CV (PDF, Docx) *</label>
                 <input type="file" id="empResume" class="portal-input" accept=".pdf,.doc,.docx" required style="padding: 9px; background: #fff;">
               </div>
+
               <!-- Document Upload Section -->
-<div style="border-top: 1px dashed #cbd5e1; padding-top: 16px; margin-top: 6px;">
-  <div style="font-family: 'Sora', sans-serif; font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">
-    📄 Upload Verification Documents (Images/Photos)
-  </div>
+              <div style="border-top: 1px dashed #cbd5e1; padding-top: 16px; margin-top: 6px;">
+                <div style="font-family: 'Sora', sans-serif; font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">
+                  📄 Upload Verification Documents (Images/Photos)
+                </div>
 
-  <div class="form-row-2">
-    <div>
-      <label class="portal-label">Aadhaar Card Photo *</label>
-      <input type="file" id="empAadhaarDoc" class="portal-input" accept="image/*" required style="padding: 9px; background: #fff;">
-    </div>
-    <div>
-      <label class="portal-label">PAN Card Photo *</label>
-      <input type="file" id="empPanDoc" class="portal-input" accept="image/*" required style="padding: 9px; background: #fff;">
-    </div>
-  </div>
+                <div class="form-row-2">
+                  <div>
+                    <label class="portal-label">Aadhaar Card Photo *</label>
+                    <input type="file" id="empAadhaarDoc" class="portal-input" accept="image/*" required style="padding: 9px; background: #fff;">
+                  </div>
+                  <div>
+                    <label class="portal-label">PAN Card Photo *</label>
+                    <input type="file" id="empPanDoc" class="portal-input" accept="image/*" required style="padding: 9px; background: #fff;">
+                  </div>
+                </div>
 
-  <div class="form-row-2" style="margin-top: 12px;">
-    <div>
-      <label class="portal-label">10th Marksheet Photo *</label>
-      <input type="file" id="empMarksheet10" class="portal-input" accept="image/*" required style="padding: 9px; background: #fff;">
-    </div>
-    <div>
-      <label class="portal-label">12th Marksheet Photo *</label>
-      <input type="file" id="empMarksheet12" class="portal-input" accept="image/*" required style="padding: 9px; background: #fff;">
-    </div>
-  </div>
+                <div class="form-row-2" style="margin-top: 12px;">
+                  <div>
+                    <label class="portal-label">10th Marksheet Photo</label>
+                    <input type="file" id="empMarksheet10" class="portal-input" accept="image/*" style="padding: 9px; background: #fff;">
+                  </div>
+                  <div>
+                    <label class="portal-label">12th Marksheet Photo</label>
+                    <input type="file" id="empMarksheet12" class="portal-input" accept="image/*" style="padding: 9px; background: #fff;">
+                  </div>
+                </div>
 
-  <div style="margin-top: 12px;">
-    <label class="portal-label">Graduation Degree / Marksheet Photo</label>
-    <input type="file" id="empGraduationDoc" class="portal-input" accept="image/*" style="padding: 9px; background: #fff;">
-  </div>
-</div>
-<!-- Bank Details Section -->
-<div style="border-top: 1px dashed #cbd5e1; padding-top: 16px; margin-top: 16px;">
-  <div style="font-family: 'Sora', sans-serif; font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">
-    🏦 Bank Details (Salary Account)
-  </div>
+                <div style="margin-top: 12px;">
+                  <label class="portal-label">Graduation Degree / Marksheet Photo</label>
+                  <input type="file" id="empGraduationDoc" class="portal-input" accept="image/*" style="padding: 9px; background: #fff;">
+                </div>
+              </div>
 
-  <div class="form-row-2">
-    <div>
-      <label class="portal-label">Account Holder Name *</label>
-      <input type="text" id="empAccHolder" class="portal-input" placeholder="Bank passbook ke anusar" required>
-    </div>
-    <div>
-      <label class="portal-label">Bank Name *</label>
-      <input type="text" id="empBankName" class="portal-input" placeholder="e.g. State Bank of India, HDFC" required>
-    </div>
-  </div>
+              <!-- Work Experience / Previous Company Section (Optional) -->
+              <div style="border-top: 1px dashed #cbd5e1; padding-top: 16px; margin-top: 16px;">
+                <div style="font-family: 'Sora', sans-serif; font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">
+                  💼 Work Experience Details <span style="font-size: 11.5px; font-weight: 500; color: #64748b;">(Optional)</span>
+                </div>
 
-  <div class="form-row-2" style="margin-top: 12px;">
-    <div>
-      <label class="portal-label">Account Number *</label>
-      <input type="text" id="empAccNumber" class="portal-input" placeholder="e.g. 123456789012" maxlength="18" pattern="\d*" required>
-    </div>
-    <div>
-      <label class="portal-label">IFSC Code *</label>
-      <input type="text" id="empIfsc" class="portal-input" placeholder="e.g. SBIN0001234" maxlength="11" style="text-transform: uppercase;" required>
-    </div>
-  </div>
-</div>
+                <div class="form-row-2">
+                  <div>
+                    <label class="portal-label">Experience Status</label>
+                    <select id="empExpStatus" class="portal-input">
+                      <option value="">Select Fresher / Experienced</option>
+                      <option value="Fresher">Fresher</option>
+                      <option value="Experienced">Experienced</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="portal-label">Total Experience</label>
+                    <input type="text" id="empTotalExp" class="portal-input" placeholder="e.g. 1.5 Years / 6 Months / 0">
+                  </div>
+                </div>
+
+                <div style="margin-top: 12px;">
+                  <label class="portal-label">Previous Company Name</label>
+                  <input type="text" id="empPrevCompany" class="portal-input" placeholder="e.g. ABC Tech Pvt Ltd (Fresher ho to blank chhodein)">
+                </div>
+              </div>
+
+              <!-- Bank Details Section -->
+              <div style="border-top: 1px dashed #cbd5e1; padding-top: 16px; margin-top: 16px;">
+                <div style="font-family: 'Sora', sans-serif; font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">
+                  🏦 Bank Details (Salary Account)
+                </div>
+
+                <div class="form-row-2">
+                  <div>
+                    <label class="portal-label">Account Holder Name *</label>
+                    <input type="text" id="empAccHolder" class="portal-input" placeholder="Bank passbook ke anusar" required>
+                  </div>
+                  <div>
+                    <label class="portal-label">Bank Name *</label>
+                    <input type="text" id="empBankName" class="portal-input" placeholder="e.g. State Bank of India, HDFC" required>
+                  </div>
+                </div>
+
+                <div class="form-row-2" style="margin-top: 12px;">
+                  <div>
+                    <label class="portal-label">Account Number *</label>
+                    <input type="text" id="empAccNumber" class="portal-input" placeholder="e.g. 123456789012" maxlength="18" pattern="\d*" required>
+                  </div>
+                  <div>
+                    <label class="portal-label">IFSC Code *</label>
+                    <input type="text" id="empIfsc" class="portal-input" placeholder="e.g. SBIN0001234" maxlength="11" style="text-transform: uppercase;" required>
+                  </div>
+                </div>
+              </div>
 
               <button type="submit" id="submitBtn" class="portal-submit-btn">Submit Information 🚀</button>
             </div>
@@ -542,19 +578,6 @@
         <p>Please upload your profile verification badge, CV/Resume, and complete your onboarding info.</p>
         <a href="https://wa.me/916200379161" target="_blank" class="upload-file-btn">💬 Need Help? Chat Us</a>
       </div>
-
-      <!-- <div class="sidebar-quick-links-card">
-        <h3 class="sidebar-head-title">Quick Links</h3>
-        <p class="sidebar-head-sub">Explore company sections</p>
-        <div class="sidebar-divider"></div>
-        <ul class="sidebar-links-list">
-          <li><a href="/">Home Page</a></li>
-          <li><a href="/services/">Our Services</a></li>
-          <li><a href="/projects/">Our Portfolio</a></li>
-          <li><a href="https://wa.me/916200379161" target="_blank">Contact Support</a></li>
-        </ul>
-      </div> -->
-  
     </aside>
 
   </div>
@@ -568,105 +591,50 @@
     </div>
   </footer>
 
-<!-- <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const imageInput = document.getElementById('profileImageInput');
-    const previewContainer = document.getElementById('avatarPreviewContainer');
-
-    if (imageInput && previewContainer) {
-      imageInput.addEventListener('change', (event) => {
-        const file = event.target.files[0];
-        if (file) {
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            previewContainer.innerHTML = `<img src="${e.target.result}" alt="Profile Preview" style="width:100%; height:100%; object-fit:cover;">`;
-          };
-          reader.readAsDataURL(file);
-        }
-      });
-    }
-
-    const form = document.getElementById('employeePortalForm');
-    const submitBtn = document.getElementById('submitBtn');
-
-    if (form) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Uploading files & syncing to Google Sheet... ⏳';
-
-        const photoInput = document.getElementById('profileImageInput');
-        const resumeInput = document.getElementById('empResume');
-
-        const photoFile = photoInput && photoInput.files.length > 0 ? photoInput.files[0] : null;
-        const resumeFile = resumeInput && resumeInput.files.length > 0 ? resumeInput.files[0] : null;
-
-        const fileToBase64 = (file) => {
-          return new Promise((resolve) => {
-            if (!file) return resolve({ data: '', name: '' });
-            const reader = new FileReader();
-            reader.readAsDataURL(file);
-            reader.onload = () => resolve({ data: reader.result, name: file.name });
-            reader.onerror = () => resolve({ data: '', name: '' });
-          });
-        };
-
-        Promise.all([fileToBase64(photoFile), fileToBase64(resumeFile)]).then(([photoObj, resumeObj]) => {
-          
-          // Dhyan de: Yahan apna wahi scriptURL dalein jo React dashboard me chal raha hai
-          const scriptURL = 'https://script.google.com/macros/s/AKfycbw9bEufFnegV2BN74ZUaCl5Q2QGtuYtVcbpgUf2EE2ZQ4qa6Q0_9XOMJrkLFeW76C-c/exec';
-
-          const payload = {
-            name: document.getElementById('empName') ? document.getElementById('empName').value : '',
-            email: document.getElementById('empEmail') ? document.getElementById('empEmail').value : '',
-            phone: document.getElementById('empPhone') ? document.getElementById('empPhone').value : '',
-            address: document.getElementById('empAddress') ? document.getElementById('empAddress').value : '',
-            aadhar: document.getElementById('empAadhaar') ? document.getElementById('empAadhaar').value : '',
-            pan: document.getElementById('empPan') ? document.getElementById('empPan').value : '',
-            department: document.getElementById('empDept') ? document.getElementById('empDept').value : '',
-            role: document.getElementById('empRole') ? document.getElementById('empRole').value : '',
-            photoData: photoObj.data,
-            photoName: photoObj.name,
-            resumeData: resumeObj.data,
-            resumeName: resumeObj.name
-          };
-
-          fetch(scriptURL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: {
-              'Content-Type': 'text/plain;charset=utf-8', // text/plain se browser CORS block nahi karta
-            },
-            body: JSON.stringify(payload)
-          })
-          .then(() => {
-            alert('🎉 Employee details Google Sheet me save ho gayi hain!');
-            window.location.reload();
-          })
-          .catch((error) => {
-            console.error('Error!', error);
-            alert('Data bhejne me error aayi. Console check karein.');
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Submit Information 🚀';
-          });
-        });
-      });
-    }
-  });
-</script> -->
-
-<!-- ye prefect script hai  -->
-<!-- <script>
+  <script>
   document.addEventListener('DOMContentLoaded', () => {
     const imageInput = document.getElementById('profileImageInput');
     const previewContainer = document.getElementById('avatarPreviewContainer');
     const fullScreenLoader = document.getElementById('fullScreenLoader');
+    const MAX_FILE_SIZE = 200 * 1024; // 200 KB in Bytes
 
+    // Helper: File Size Validator (Max 200 KB)
+    const validateFileSize = (input, fileLabel) => {
+      if (input && input.files.length > 0) {
+        const file = input.files[0];
+        if (file.size > MAX_FILE_SIZE) {
+          const sizeInKb = (file.size / 1024).toFixed(1);
+          alert(`⚠️ ${fileLabel} ka size ${sizeInKb} KB hai! Kripya 200 KB se choti file upload karein.`);
+          input.value = "";
+          return false;
+        }
+      }
+      return true;
+    };
+
+    // Instant Validation on Selecting Files
+    const fileInputs = [
+      { id: 'profileImageInput', label: 'Profile Photo' },
+      { id: 'empResume', label: 'Resume' },
+      { id: 'empAadhaarDoc', label: 'Aadhaar Card Photo' },
+      { id: 'empPanDoc', label: 'PAN Card Photo' },
+      { id: 'empMarksheet10', label: '10th Marksheet' },
+      { id: 'empMarksheet12', label: '12th Marksheet' },
+      { id: 'empGraduationDoc', label: 'Graduation Degree' }
+    ];
+
+    fileInputs.forEach(({ id, label }) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('change', () => validateFileSize(el, label));
+      }
+    });
+
+    // Profile image preview
     if (imageInput && previewContainer) {
       imageInput.addEventListener('change', (event) => {
         const file = event.target.files[0];
-        if (file) {
+        if (file && file.size <= MAX_FILE_SIZE) {
           const reader = new FileReader();
           reader.onload = (e) => {
             previewContainer.innerHTML = `<img src="${e.target.result}" alt="Profile Preview" style="width:100%; height:100%; object-fit:cover;">`;
@@ -676,45 +644,84 @@
       });
     }
 
-    // Fast image compression: Image ko 500px & 0.6 quality par compress karega (Only ~40-60 KB)
-    const compressImage = (file) => {
-      return new Promise((resolve) => {
-        if (!file) return resolve({ data: '', name: '' });
-        
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
-        reader.onload = (event) => {
-          const img = new Image();
-          img.src = event.target.result;
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const maxDimension = 500;
-            let width = img.width;
-            let height = img.height;
+    // Fresher / Experienced auto-helper (optional field UX)
+    const expStatusSelect = document.getElementById('empExpStatus');
+    const totalExpInput = document.getElementById('empTotalExp');
+    const prevCompanyInput = document.getElementById('empPrevCompany');
 
-            if (width > height && width > maxDimension) {
-              height = Math.round((height * maxDimension) / width);
-              width = maxDimension;
-            } else if (height > maxDimension) {
-              width = Math.round((width * maxDimension) / height);
-              height = maxDimension;
-            }
-
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-
-            const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.6);
-            resolve({ data: compressedDataUrl, name: file.name.replace(/\.[^/.]+$/, "") + ".jpg" });
-          };
-          img.onerror = () => resolve({ data: '', name: '' });
-        };
-        reader.onerror = () => resolve({ data: '', name: '' });
+    if (expStatusSelect) {
+      expStatusSelect.addEventListener('change', (e) => {
+        if (e.target.value === 'Fresher') {
+          if (totalExpInput && !totalExpInput.value) totalExpInput.value = 'Fresher (0 Years)';
+          if (prevCompanyInput) {
+            prevCompanyInput.value = 'N/A';
+            prevCompanyInput.disabled = true;
+          }
+        } else {
+          if (totalExpInput && totalExpInput.value === 'Fresher (0 Years)') totalExpInput.value = '';
+          if (prevCompanyInput) {
+            if (prevCompanyInput.value === 'N/A') prevCompanyInput.value = '';
+            prevCompanyInput.disabled = false;
+          }
+        }
       });
+    }
+
+    // Aadhaar only digits limitation (Strict 12 Digits)
+    const aadhaarInput = document.getElementById('empAadhaar');
+    if (aadhaarInput) {
+      aadhaarInput.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 12);
+      });
+    }
+
+    // PAN uppercase and limit (10 Chars)
+    const panInput = document.getElementById('empPan');
+    if (panInput) {
+      panInput.addEventListener('input', (e) => {
+        e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+      });
+    }
+
+    // IFSC Code uppercase and limit (11 Chars)
+    const ifscInput = document.getElementById('empIfsc');
+    if (ifscInput) {
+      ifscInput.addEventListener('input', (e) => {
+        e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 11);
+      });
+    }
+
+    // Account Number only digits
+    const accNumInput = document.getElementById('empAccNumber');
+    if (accNumInput) {
+      accNumInput.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 18);
+      });
+    }
+
+    // Cloudinary Direct Upload
+    const uploadToCloudinary = async (file) => {
+      if (!file) return "";
+      const cloudName = "ywjdugiz";
+      const uploadPreset = "my_cloud_team";
+
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", uploadPreset);
+
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await res.json();
+      if (data.secure_url) {
+        return data.secure_url;
+      } else {
+        throw new Error(data.error ? data.error.message : "Document upload failed");
+      }
     };
 
-    // Resume Base64 conversion
     const fileToBase64 = (file) => {
       return new Promise((resolve) => {
         if (!file) return resolve({ data: '', name: '' });
@@ -729,309 +736,128 @@
     const submitBtn = document.getElementById('submitBtn');
 
     if (form) {
-      form.addEventListener('submit', function (e) {
+      form.addEventListener('submit', async function (e) {
         e.preventDefault();
 
-        // 1. Full-screen loader chalu karein
-        if (fullScreenLoader) {
-          fullScreenLoader.style.display = 'flex';
+        const photoFile = document.getElementById('profileImageInput')?.files[0];
+        const resumeFile = document.getElementById('empResume')?.files[0];
+        const aadharDocFile = document.getElementById('empAadhaarDoc')?.files[0];
+        const panDocFile = document.getElementById('empPanDoc')?.files[0];
+        const marksheet10File = document.getElementById('empMarksheet10')?.files[0];
+        const marksheet12File = document.getElementById('empMarksheet12')?.files[0];
+        const graduationDocFile = document.getElementById('empGraduationDoc')?.files[0];
+
+        if (!photoFile) {
+          alert("⚠️ Kripya profile photo zaroor select karein!");
+          return;
         }
+
+        // Check Aadhaar Length
+        const aadhaarVal = document.getElementById('empAadhaar')?.value.trim();
+        if (aadhaarVal && aadhaarVal.length !== 12) {
+          alert("⚠️ Aadhaar number poore 12 digits ka hona chahiye!");
+          return;
+        }
+
+        // Check PAN Length
+        const panVal = document.getElementById('empPan')?.value.trim();
+        if (panVal && panVal.length !== 10) {
+          alert("⚠️ PAN number poore 10 characters ka hona chahiye!");
+          return;
+        }
+
+        // 200 KB Safety Check
+        const allFiles = [
+          { file: photoFile, label: 'Profile Photo' },
+          { file: resumeFile, label: 'Resume' },
+          { file: aadharDocFile, label: 'Aadhaar Card' },
+          { file: panDocFile, label: 'PAN Card' },
+          { file: marksheet10File, label: '10th Marksheet' },
+          { file: marksheet12File, label: '12th Marksheet' },
+          { file: graduationDocFile, label: 'Graduation Degree' }
+        ];
+
+        for (let item of allFiles) {
+          if (item.file && item.file.size > MAX_FILE_SIZE) {
+            alert(`⚠️ ${item.label} ka size 200 KB se bada hai! Kripya choti file select karein.`);
+            return;
+          }
+        }
+
+        if (fullScreenLoader) fullScreenLoader.style.display = 'flex';
         submitBtn.disabled = true;
 
-        const photoInput = document.getElementById('profileImageInput');
-        const resumeInput = document.getElementById('empResume');
+        try {
+          const [
+            photoUrl,
+            aadharDocUrl,
+            panDocUrl,
+            marksheet10Url,
+            marksheet12Url,
+            graduationDocUrl,
+            resumeObj
+          ] = await Promise.all([
+            uploadToCloudinary(photoFile),
+            uploadToCloudinary(aadharDocFile),
+            uploadToCloudinary(panDocFile),
+            uploadToCloudinary(marksheet10File),
+            uploadToCloudinary(marksheet12File),
+            uploadToCloudinary(graduationDocFile),
+            fileToBase64(resumeFile)
+          ]);
 
-        const photoFile = photoInput && photoInput.files.length > 0 ? photoInput.files[0] : null;
-        const resumeFile = resumeInput && resumeInput.files.length > 0 ? resumeInput.files[0] : null;
-
-        Promise.all([compressImage(photoFile), fileToBase64(resumeFile)]).then(([photoObj, resumeObj]) => {
-          
           const scriptURL = 'https://script.google.com/macros/s/AKfycbw9bEufFnegV2BN74ZUaCl5Q2QGtuYtVcbpgUf2EE2ZQ4qa6Q0_9XOMJrkLFeW76C-c/exec';
 
           const payload = {
-            name: document.getElementById('empName') ? document.getElementById('empName').value : '',
-            email: document.getElementById('empEmail') ? document.getElementById('empEmail').value : '',
-            phone: document.getElementById('empPhone') ? document.getElementById('empPhone').value : '',
-            address: document.getElementById('empAddress') ? document.getElementById('empAddress').value : '',
-            aadhar: document.getElementById('empAadhaar') ? document.getElementById('empAadhaar').value : '',
-            pan: document.getElementById('empPan') ? document.getElementById('empPan').value : '',
-            department: document.getElementById('empDept') ? document.getElementById('empDept').value : '',
-            role: document.getElementById('empRole') ? document.getElementById('empRole').value : '',
-            photoData: photoObj.data,
-            photoName: photoObj.name,
+            name: document.getElementById('empName')?.value || '',
+            email: document.getElementById('empEmail')?.value || '',
+            phone: document.getElementById('empPhone')?.value || '',
+            address: document.getElementById('empAddress')?.value || '',
+            aadhar: aadhaarVal || '',
+            pan: panVal || '',
+            department: document.getElementById('empDept')?.value || '',
+            role: document.getElementById('empRole')?.value || '',
+            // Work Experience Details (Optional)
+            expStatus: document.getElementById('empExpStatus')?.value || '',
+            totalExperience: document.getElementById('empTotalExp')?.value || '',
+            prevCompany: document.getElementById('empPrevCompany')?.value || '',
+            // Bank Details
+            accHolderName: document.getElementById('empAccHolder')?.value || '',
+            bankName: document.getElementById('empBankName')?.value || '',
+            accNumber: document.getElementById('empAccNumber')?.value || '',
+            ifscCode: document.getElementById('empIfsc')?.value || '',
+            // Upload URLs
+            photoUrl: photoUrl,
             resumeData: resumeObj.data,
-            resumeName: resumeObj.name
+            resumeName: resumeObj.name,
+            aadharDocUrl: aadharDocUrl,
+            panDocUrl: panDocUrl,
+            marksheet10Url: marksheet10Url,
+            marksheet12Url: marksheet12Url,
+            graduationDocUrl: graduationDocUrl
           };
 
-          // Yahan hum properly request ke complete hone (.then) ka intezar karenge
-          fetch(scriptURL, {
+          await fetch(scriptURL, {
             method: 'POST',
             mode: 'no-cors',
-            headers: {
-              'Content-Type': 'text/plain;charset=utf-8',
-            },
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
-          })
-          .then(() => {
-            // Upload complete hone ke baad hi loader band hoga aur reload hoga
-            if (fullScreenLoader) fullScreenLoader.style.display = 'none';
-            alert('🎉 Employee details Google Sheet aur Drive me successfully save ho gayi hain!');
-            window.location.reload();
-          })
-          .catch((error) => {
-            console.error('Error saving data:', error);
-            if (fullScreenLoader) fullScreenLoader.style.display = 'none';
-            alert('Data save karne me dikkat aayi. Kripya dobara try karein.');
-            submitBtn.disabled = false;
           });
-        });
+
+          if (fullScreenLoader) fullScreenLoader.style.display = 'none';
+          alert('🎉 Sabhi details aur bank record safalpurvak save ho gaye!');
+          window.location.reload();
+
+        } catch (error) {
+          console.error("Submit Error:", error);
+          if (fullScreenLoader) fullScreenLoader.style.display = 'none';
+          alert("Upload me dikkat aayi: " + error.message);
+          submitBtn.disabled = false;
+        }
       });
     }
   });
-</script> -->
-
-
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const imageInput = document.getElementById('profileImageInput');
-  const previewContainer = document.getElementById('avatarPreviewContainer');
-  const fullScreenLoader = document.getElementById('fullScreenLoader');
-  const MAX_FILE_SIZE = 200 * 1024; // 200 KB in Bytes
-
-  // Helper: File Size Validator (Max 200 KB)
-  const validateFileSize = (input, fileLabel) => {
-    if (input && input.files.length > 0) {
-      const file = input.files[0];
-      if (file.size > MAX_FILE_SIZE) {
-        const sizeInKb = (file.size / 1024).toFixed(1);
-        alert(`⚠️ ${fileLabel} ka size ${sizeInKb} KB hai! Kripya 200 KB se choti file upload karein.`);
-        input.value = ""; // File reset karein
-        return false;
-      }
-    }
-    return true;
-  };
-
-  // Instant Validation on Selecting Files
-  const fileInputs = [
-    { id: 'profileImageInput', label: 'Profile Photo' },
-    { id: 'empResume', label: 'Resume' },
-    { id: 'empAadhaarDoc', label: 'Aadhaar Card Photo' },
-    { id: 'empPanDoc', label: 'PAN Card Photo' },
-    { id: 'empMarksheet10', label: '10th Marksheet' },
-    { id: 'empMarksheet12', label: '12th Marksheet' },
-    { id: 'empGraduationDoc', label: 'Graduation Degree' }
-  ];
-
-  fileInputs.forEach(({ id, label }) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener('change', () => validateFileSize(el, label));
-    }
-  });
-
-  // Profile image preview
-  if (imageInput && previewContainer) {
-    imageInput.addEventListener('change', (event) => {
-      const file = event.target.files[0];
-      if (file && file.size <= MAX_FILE_SIZE) {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          previewContainer.innerHTML = `<img src="${e.target.result}" alt="Profile Preview" style="width:100%; height:100%; object-fit:cover;">`;
-        };
-        reader.readAsDataURL(file);
-      }
-    });
-  }
-
-  // Aadhaar only digits limitation (Strict 12 Digits)
-  const aadhaarInput = document.getElementById('empAadhaar');
-  if (aadhaarInput) {
-    aadhaarInput.addEventListener('input', (e) => {
-      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 12);
-    });
-  }
-
-  // PAN uppercase and limit (10 Chars)
-  const panInput = document.getElementById('empPan');
-  if (panInput) {
-    panInput.addEventListener('input', (e) => {
-      e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
-    });
-  }
-
-  // IFSC Code uppercase and limit (11 Chars)
-  const ifscInput = document.getElementById('empIfsc');
-  if (ifscInput) {
-    ifscInput.addEventListener('input', (e) => {
-      e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 11);
-    });
-  }
-
-  // Account Number only digits
-  const accNumInput = document.getElementById('empAccNumber');
-  if (accNumInput) {
-    accNumInput.addEventListener('input', (e) => {
-      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 18);
-    });
-  }
-
-  // Cloudinary Direct Upload
-  const uploadToCloudinary = async (file) => {
-    if (!file) return "";
-    const cloudName = "ywjdugiz";
-    const uploadPreset = "my_cloud_team";
-
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("upload_preset", uploadPreset);
-
-    const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
-      method: "POST",
-      body: formData
-    });
-
-    const data = await res.json();
-    if (data.secure_url) {
-      return data.secure_url;
-    } else {
-      throw new Error(data.error ? data.error.message : "Document upload failed");
-    }
-  };
-
-  const fileToBase64 = (file) => {
-    return new Promise((resolve) => {
-      if (!file) return resolve({ data: '', name: '' });
-      const reader = new FileReader();
-      reader.readAsDataURL(file);
-      reader.onload = () => resolve({ data: reader.result, name: file.name });
-      reader.onerror = () => resolve({ data: '', name: '' });
-    });
-  };
-
-  const form = document.getElementById('employeePortalForm');
-  const submitBtn = document.getElementById('submitBtn');
-
-  if (form) {
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-
-      // Final Checks on Submit
-      const photoFile = document.getElementById('profileImageInput')?.files[0];
-      const resumeFile = document.getElementById('empResume')?.files[0];
-      const aadharDocFile = document.getElementById('empAadhaarDoc')?.files[0];
-      const panDocFile = document.getElementById('empPanDoc')?.files[0];
-      const marksheet10File = document.getElementById('empMarksheet10')?.files[0];
-      const marksheet12File = document.getElementById('empMarksheet12')?.files[0];
-      const graduationDocFile = document.getElementById('empGraduationDoc')?.files[0];
-
-      if (!photoFile) {
-        alert("⚠️ Kripya profile photo zaroor select karein!");
-        return;
-      }
-
-      // Check Aadhaar Length
-      const aadhaarVal = document.getElementById('empAadhaar')?.value.trim();
-      if (aadhaarVal && aadhaarVal.length !== 12) {
-        alert("⚠️ Aadhaar number poore 12 digits ka hona chahiye!");
-        return;
-      }
-
-      // Check PAN Length
-      const panVal = document.getElementById('empPan')?.value.trim();
-      if (panVal && panVal.length !== 10) {
-        alert("⚠️ PAN number poore 10 characters ka hona chahiye!");
-        return;
-      }
-
-      // 200 KB Safety Check
-      const allFiles = [
-        { file: photoFile, label: 'Profile Photo' },
-        { file: resumeFile, label: 'Resume' },
-        { file: aadharDocFile, label: 'Aadhaar Card' },
-        { file: panDocFile, label: 'PAN Card' },
-        { file: marksheet10File, label: '10th Marksheet' },
-        { file: marksheet12File, label: '12th Marksheet' },
-        { file: graduationDocFile, label: 'Graduation Degree' }
-      ];
-
-      for (let item of allFiles) {
-        if (item.file && item.file.size > MAX_FILE_SIZE) {
-          alert(`⚠️ ${item.label} ka size 200 KB se bada hai! Kripya choti file select karein.`);
-          return;
-        }
-      }
-
-      if (fullScreenLoader) fullScreenLoader.style.display = 'flex';
-      submitBtn.disabled = true;
-
-      try {
-        const [
-          photoUrl,
-          aadharDocUrl,
-          panDocUrl,
-          marksheet10Url,
-          marksheet12Url,
-          graduationDocUrl,
-          resumeObj
-        ] = await Promise.all([
-          uploadToCloudinary(photoFile),
-          uploadToCloudinary(aadharDocFile),
-          uploadToCloudinary(panDocFile),
-          uploadToCloudinary(marksheet10File),
-          uploadToCloudinary(marksheet12File),
-          uploadToCloudinary(graduationDocFile),
-          fileToBase64(resumeFile)
-        ]);
-
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbw9bEufFnegV2BN74ZUaCl5Q2QGtuYtVcbpgUf2EE2ZQ4qa6Q0_9XOMJrkLFeW76C-c/exec';
-
-        const payload = {
-          name: document.getElementById('empName')?.value || '',
-          email: document.getElementById('empEmail')?.value || '',
-          phone: document.getElementById('empPhone')?.value || '',
-          address: document.getElementById('empAddress')?.value || '',
-          aadhar: aadhaarVal || '',
-          pan: panVal || '',
-          department: document.getElementById('empDept')?.value || '',
-          role: document.getElementById('empRole')?.value || '',
-          // Bank Details
-          accHolderName: document.getElementById('empAccHolder')?.value || '',
-          bankName: document.getElementById('empBankName')?.value || '',
-          accNumber: document.getElementById('empAccNumber')?.value || '',
-          ifscCode: document.getElementById('empIfsc')?.value || '',
-          // Upload URLs
-          photoUrl: photoUrl,
-          resumeData: resumeObj.data,
-          resumeName: resumeObj.name,
-          aadharDocUrl: aadharDocUrl,
-          panDocUrl: panDocUrl,
-          marksheet10Url: marksheet10Url,
-          marksheet12Url: marksheet12Url,
-          graduationDocUrl: graduationDocUrl
-        };
-
-        await fetch(scriptURL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-
-        if (fullScreenLoader) fullScreenLoader.style.display = 'none';
-        alert('🎉 Sabhi details aur bank record safalpurvak save ho gaye!');
-        window.location.reload();
-
-      } catch (error) {
-        console.error("Submit Error:", error);
-        if (fullScreenLoader) fullScreenLoader.style.display = 'none';
-        alert("Upload me dikkat aayi: " + error.message);
-        submitBtn.disabled = false;
-      }
-    });
-  }
-});
-</script>
+  </script>
 </body>
 
 </html>

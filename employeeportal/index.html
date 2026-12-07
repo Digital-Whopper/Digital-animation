@@ -530,6 +530,11 @@
                   <label class="portal-label">Previous Company Name</label>
                   <input type="text" id="empPrevCompany" class="portal-input" placeholder="e.g. ABC Tech Pvt Ltd (Fresher ho to blank chhodein)">
                 </div>
+
+                <div style="margin-top: 12px;">
+                  <label class="portal-label">Previous Company Document (Offer / Experience Letter / Payslip)</label>
+                  <input type="file" id="empPrevCompanyDoc" class="portal-input" accept=".pdf,.doc,.docx,image/*" style="padding: 9px; background: #fff;">
+                </div>
               </div>
 
               <!-- Bank Details Section -->
@@ -620,7 +625,8 @@
       { id: 'empPanDoc', label: 'PAN Card Photo' },
       { id: 'empMarksheet10', label: '10th Marksheet' },
       { id: 'empMarksheet12', label: '12th Marksheet' },
-      { id: 'empGraduationDoc', label: 'Graduation Degree' }
+      { id: 'empGraduationDoc', label: 'Graduation Degree' },
+      { id: 'empPrevCompanyDoc', label: 'Previous Company Document' }
     ];
 
     fileInputs.forEach(({ id, label }) => {
@@ -648,6 +654,7 @@
     const expStatusSelect = document.getElementById('empExpStatus');
     const totalExpInput = document.getElementById('empTotalExp');
     const prevCompanyInput = document.getElementById('empPrevCompany');
+    const prevCompanyDocInput = document.getElementById('empPrevCompanyDoc');
 
     if (expStatusSelect) {
       expStatusSelect.addEventListener('change', (e) => {
@@ -657,11 +664,18 @@
             prevCompanyInput.value = 'N/A';
             prevCompanyInput.disabled = true;
           }
+          if (prevCompanyDocInput) {
+            prevCompanyDocInput.value = '';
+            prevCompanyDocInput.disabled = true;
+          }
         } else {
           if (totalExpInput && totalExpInput.value === 'Fresher (0 Years)') totalExpInput.value = '';
           if (prevCompanyInput) {
             if (prevCompanyInput.value === 'N/A') prevCompanyInput.value = '';
             prevCompanyInput.disabled = false;
+          }
+          if (prevCompanyDocInput) {
+            prevCompanyDocInput.disabled = false;
           }
         }
       });
@@ -746,6 +760,7 @@
         const marksheet10File = document.getElementById('empMarksheet10')?.files[0];
         const marksheet12File = document.getElementById('empMarksheet12')?.files[0];
         const graduationDocFile = document.getElementById('empGraduationDoc')?.files[0];
+        const prevCompanyDocFile = document.getElementById('empPrevCompanyDoc')?.files[0];
 
         if (!photoFile) {
           alert("⚠️ Kripya profile photo zaroor select karein!");
@@ -774,7 +789,8 @@
           { file: panDocFile, label: 'PAN Card' },
           { file: marksheet10File, label: '10th Marksheet' },
           { file: marksheet12File, label: '12th Marksheet' },
-          { file: graduationDocFile, label: 'Graduation Degree' }
+          { file: graduationDocFile, label: 'Graduation Degree' },
+          { file: prevCompanyDocFile, label: 'Previous Company Document' }
         ];
 
         for (let item of allFiles) {
@@ -795,7 +811,8 @@
             marksheet10Url,
             marksheet12Url,
             graduationDocUrl,
-            resumeObj
+            resumeObj,
+            prevCompanyDocObj
           ] = await Promise.all([
             uploadToCloudinary(photoFile),
             uploadToCloudinary(aadharDocFile),
@@ -803,7 +820,8 @@
             uploadToCloudinary(marksheet10File),
             uploadToCloudinary(marksheet12File),
             uploadToCloudinary(graduationDocFile),
-            fileToBase64(resumeFile)
+            fileToBase64(resumeFile),
+            fileToBase64(prevCompanyDocFile)
           ]);
 
           const scriptURL = 'https://script.google.com/macros/s/AKfycbw9bEufFnegV2BN74ZUaCl5Q2QGtuYtVcbpgUf2EE2ZQ4qa6Q0_9XOMJrkLFeW76C-c/exec';
@@ -821,6 +839,8 @@
             expStatus: document.getElementById('empExpStatus')?.value || '',
             totalExperience: document.getElementById('empTotalExp')?.value || '',
             prevCompany: document.getElementById('empPrevCompany')?.value || '',
+            prevCompanyDocData: prevCompanyDocObj.data,
+            prevCompanyDocName: prevCompanyDocObj.name,
             // Bank Details
             accHolderName: document.getElementById('empAccHolder')?.value || '',
             bankName: document.getElementById('empBankName')?.value || '',
